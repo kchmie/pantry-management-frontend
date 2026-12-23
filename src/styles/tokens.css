@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light;
+
+  /* Kolory: Light (Figma: Spiżarnia / Light) */
+  --color-background-page: #f7f7ef;
+  --color-background-surface: #ffffff;
+  --color-background-subtle: #edf1e5;
+
+  --color-text-primary: #203127;
+  --color-text-secondary: #496052;
+
+  --color-border-subtle: #dae2d6;
+  --color-border-control: #718578;
+  --color-border-focus: #30664e;
+
+  --color-action-primary: #cbe8a7;
+  --color-action-hover: #b6dc8b;
+  --color-action-ink: #243722;
+  --color-action-disabled: #e4e9de;
+
+  --color-accent-surface: #e5f0dd;
+  --color-accent-ink: #325941;
+
+  --color-banner-surface: #2f5d46;
+  --color-banner-text: #f5faeb;
+  --color-banner-secondary: #d1e6ca;
+
+  --color-status-warning-surface: #fff0c9;
+  --color-status-warning-ink: #72500f;
+  --color-status-danger-surface: #fce5e0;
+  --color-status-danger-ink: #8d342e;
+  --color-status-success-surface: #e5f0dd;
+  --color-status-success-ink: #325941;
+
+  /* Odstępy (Figma: spacing/*) */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+
+  /* Zaokrąglenia (Figma: radius/*) */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-pill: 100px;
+
+  /* Typografia */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Breakpointy referencyjne (mobile-first): 360px / 768px (md) / 1280px (xl) */
+  --breakpoint-mobile: 360px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1280px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Kolory: Dark (Figma: Spiżarnia / Dark) */
+  --color-background-page: #141d17;
+  --color-background-surface: #212d25;
+  --color-background-subtle: #2b392e;
+
+  --color-text-primary: #f1f6ec;
+  --color-text-secondary: #b9c9bd;
+
+  --color-border-subtle: #3b4d40;
+  --color-border-control: #849a8a;
+  --color-border-focus: #b8e188;
+
+  --color-action-primary: #cbe8a7;
+  --color-action-hover: #b6dc8b;
+  --color-action-ink: #243722;
+  --color-action-disabled: #35443a;
+
+  --color-accent-surface: #304737;
+  --color-accent-ink: #d1ebbd;
+
+  --color-banner-surface: #223c33;
+  --color-banner-text: #f5faeb;
+  --color-banner-secondary: #d1e6ca;
+
+  --color-status-warning-surface: #543f22;
+  --color-status-warning-ink: #ffe1a6;
+  --color-status-danger-surface: #653430;
+  --color-status-danger-ink: #ffd1ca;
+  --color-status-success-surface: #304737;
+  --color-status-success-ink: #d1ebbd;
+}
