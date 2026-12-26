@@ -1,7 +1,15 @@
 import { useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
-import { registerUser } from '../api/auth'
+import { GOOGLE_AUTH_URL, registerUser } from '../api/auth'
 import { Alert, Button, TextInput, ThemeToggle } from '../components'
+
+const OAUTH_ERRORS: Record<string, string> = {
+  GOOGLE_AUTH_CANCELLED: 'Rejestracja przez Google została anulowana.',
+  ACCOUNT_ALREADY_EXISTS: 'Konto z tym adresem e-mail już istnieje.',
+  GOOGLE_EMAIL_NOT_VERIFIED: 'Adres e-mail na koncie Google nie jest zweryfikowany.',
+  ACCOUNT_CONFLICT: 'Nie udało się utworzyć konta. Spróbuj ponownie.',
+}
 
 // https://developers.google.com/identity/branding-guidelines
 function GoogleIcon() {
@@ -28,18 +36,27 @@ function GoogleIcon() {
 }
 
 export function RegisterPage() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const oauthErrorCode = searchParams.get('error')
+  const initialOauthError = oauthErrorCode
+    ? OAUTH_ERRORS[oauthErrorCode] || 'Nie udało się zarejestrować przez Google. Spróbuj ponownie.'
+    : ''
+
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [passwordConfirmation, setPasswordConfirmation] = useState('')
 
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [serverError, setServerError] = useState('')
+  const [serverError, setServerError] = useState(initialOauthError)
   const [successEmail, setSuccessEmail] = useState('')
   const [loading, setLoading] = useState(false)
+  const [googleLoading, setGoogleLoading] = useState(false)
 
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+
+  const isBusy = loading || googleLoading
 
   const clearFieldError = (field: string) => {
     if (errors[field]) {
@@ -47,6 +64,7 @@ export function RegisterPage() {
     }
     if (serverError) setServerError('')
     if (successEmail) setSuccessEmail('')
+    if (oauthErrorCode) setSearchParams({}, { replace: true })
   }
 
   const validate = () => {
@@ -168,7 +186,7 @@ export function RegisterPage() {
               label="Imię lub nazwa"
               placeholder="Np. Anna"
               autoComplete="name"
-              disabled={loading}
+              disabled={isBusy}
               value={name}
               error={errors.name}
               onChange={(val) => {
@@ -182,7 +200,7 @@ export function RegisterPage() {
               type="email"
               placeholder="nazwa@example.com"
               autoComplete="email"
-              disabled={loading}
+              disabled={isBusy}
               value={email}
               error={errors.email}
               onChange={(val) => {
@@ -196,7 +214,7 @@ export function RegisterPage() {
               type={showPassword ? 'text' : 'password'}
               placeholder="Wpisz hasło"
               autoComplete="new-password"
-              disabled={loading}
+              disabled={isBusy}
               value={password}
               error={errors.password}
               hint="Minimum 8 znaków"
@@ -208,7 +226,7 @@ export function RegisterPage() {
                 <button
                   type="button"
                   tabIndex={-1}
-                  disabled={loading}
+                  disabled={isBusy}
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Ukryj hasło' : 'Pokaż hasło'}
                   className="inline-flex size-8 items-center justify-center rounded-8 text-text-secondary transition-colors hover:bg-background-subtle hover:text-text-primary disabled:pointer-events-none disabled:opacity-50"
@@ -223,7 +241,7 @@ export function RegisterPage() {
               type={showConfirmPassword ? 'text' : 'password'}
               placeholder="Powtórz hasło"
               autoComplete="new-password"
-              disabled={loading}
+              disabled={isBusy}
               value={passwordConfirmation}
               error={errors.passwordConfirmation}
               onChange={(val) => {
@@ -234,7 +252,7 @@ export function RegisterPage() {
                 <button
                   type="button"
                   tabIndex={-1}
-                  disabled={loading}
+                  disabled={isBusy}
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   aria-label={
                     showConfirmPassword ? 'Ukryj potwierdzenie hasła' : 'Pokaż potwierdzenie hasła'
@@ -248,6 +266,7 @@ export function RegisterPage() {
 
             <Button
               type="submit"
+              disabled={googleLoading}
               loading={loading}
               loadingText="Tworzenie konta..."
               className="mt-s4 w-full"
@@ -267,7 +286,12 @@ export function RegisterPage() {
             variant="secondary"
             icon={<GoogleIcon />}
             disabled={loading}
-            onClick={() => { }}
+            loading={googleLoading}
+            loadingText="Przekierowywanie..."
+            onClick={() => {
+              setGoogleLoading(true)
+              window.location.href = GOOGLE_AUTH_URL
+            }}
             className="w-full border border-border-subtle bg-background-surface hover:bg-background-subtle hover:text-text-primary"
           >
             Zarejestruj się przez Google
