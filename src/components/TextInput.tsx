@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { AlertCircle } from 'lucide-react'
 
 type TextInputProps = {
@@ -6,9 +7,11 @@ type TextInputProps = {
   defaultValue?: string
   placeholder?: string
   type?: string
+  autoComplete?: string
   error?: string
   hint?: string
   disabled?: boolean
+  endAdornment?: ReactNode
   onChange?: (value: string) => void
   className?: string
 }
@@ -19,9 +22,11 @@ export function TextInput({
   defaultValue,
   placeholder,
   type = 'text',
+  autoComplete,
   error,
   hint,
   disabled = false,
+  endAdornment,
   onChange,
   className = '',
 }: TextInputProps) {
@@ -31,19 +36,25 @@ export function TextInput({
         {label}
       </span>
 
-      <input
-        type={type}
-        value={value}
-        defaultValue={defaultValue}
-        placeholder={placeholder}
-        disabled={disabled}
-        onChange={(e) => onChange?.(e.target.value)}
-        className={`h-11 w-full rounded-12 px-s12 text-small outline-none transition-colors disabled:cursor-not-allowed disabled:bg-action-disabled ${
-          error
-            ? 'border border-transparent bg-status-danger-surface text-status-danger-ink placeholder:text-status-danger-ink'
-            : 'border border-border-subtle bg-background-surface text-text-primary placeholder:text-text-secondary focus:border-transparent focus:bg-accent-surface'
-        }`}
-      />
+      <div className="relative w-full">
+        <input
+          type={type}
+          value={value}
+          defaultValue={defaultValue}
+          placeholder={placeholder}
+          autoComplete={autoComplete}
+          disabled={disabled}
+          onChange={(e) => onChange?.(e.target.value)}
+          className={`h-11 w-full rounded-12 px-s12 text-small outline-none transition-colors disabled:cursor-not-allowed disabled:bg-action-disabled ${endAdornment ? 'pr-10' : ''
+            } ${error
+              ? 'border border-transparent bg-status-danger-surface text-status-danger-ink placeholder:text-status-danger-ink'
+              : 'border border-border-subtle bg-background-surface text-text-primary placeholder:text-text-secondary focus:border-transparent focus:bg-accent-surface'
+            }`}
+        />
+        {endAdornment && (
+          <div className="absolute inset-y-0 right-s8 flex items-center">{endAdornment}</div>
+        )}
+      </div>
 
       {error && (
         <span role="alert" className="flex items-center gap-s4 text-label text-status-danger-ink">

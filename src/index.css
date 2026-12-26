@@ -83,6 +83,15 @@
   }
 }
 
+.theme-transition,
+.theme-transition * {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    transform 200ms ease !important;
+}
+
 /* Style typograficzne z Figmy */
 .text-heading-screen {
   font-family: var(--font-display);
