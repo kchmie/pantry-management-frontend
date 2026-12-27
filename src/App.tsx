@@ -1,20 +1,83 @@
+import type { ReactNode } from 'react'
+import { Loader2 } from 'lucide-react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { AuthProvider } from './context/AuthProvider'
+import { useAuth } from './context/useAuth'
 import { ComponentsPage } from './pages/ComponentsPage'
+import { HomePage } from './pages/HomePage'
+import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 
-function RedirectToRegister() {
+function LoadingScreen() {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-background-page">
+      <Loader2 className="size-6 animate-spin text-text-secondary" aria-label="Ładowanie" />
+    </main>
+  )
+}
+
+function ProtectedRoute({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth()
   const location = useLocation()
-  return <Navigate to={{ pathname: '/register', search: location.search }} replace />
+
+  if (loading) {
+    return <LoadingScreen />
+  }
+
+  if (!user) {
+    return <Navigate to={{ pathname: '/login', search: location.search }} replace />
+  }
+
+  return children
+}
+
+function GuestRoute({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth()
+
+  if (loading) {
+    return <LoadingScreen />
+  }
+
+  if (user) {
+    return <Navigate to="/" replace />
+  }
+
+  return children
 }
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/components" element={<ComponentsPage />} />
-        <Route path="*" element={<RedirectToRegister />} />
-      </Routes>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <HomePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <GuestRoute>
+                <LoginPage />
+              </GuestRoute>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <GuestRoute>
+                <RegisterPage />
+              </GuestRoute>
+            }
+          />
+          <Route path="/components" element={<ComponentsPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
