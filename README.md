@@ -20,6 +20,6 @@ The app starts at `http://localhost:5173` and currently renders the component li
 - `npm run preview` - preview production build
 
 
-- [Figma Project](https://www.figma.com/design/vV2sjW9IQRhZWkTt1uMOKQ/Pantry-Management)
-- [Backend Repository](https://github.com/kchmie/pantry-management-backend)
-- [Documentation Repository](https://github.com/kchmie/pantry-management-documentation)
+[Figma Project](https://www.figma.com/design/vV2sjW9IQRhZWkTt1uMOKQ/Pantry-Management) \
+[Backend Repository](https://github.com/kchmie/pantry-management-backend) \
+[Documentation Repository](https://github.com/kchmie/pantry-management-documentation)
