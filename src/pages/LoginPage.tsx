@@ -159,6 +159,15 @@ export function LoginPage() {
               }
             />
 
+            <div className="-mt-s8 flex justify-end">
+              <Link
+                to="/forgot-password"
+                className="text-label text-text-secondary underline-offset-4 hover:text-text-primary hover:underline"
+              >
+                Nie pamiętasz hasła?
+              </Link>
+            </div>
+
             <Button
               type="submit"
               disabled={googleLoading}

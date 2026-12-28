@@ -16,6 +16,13 @@ export type RegisterData = {
   password_confirmation: string
 }
 
+export type ResetPasswordData = {
+  email: string
+  token: string
+  password: string
+  password_confirmation: string
+}
+
 function getXsrfToken() {
   const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/)
   return match ? decodeURIComponent(match[1]) : ''
@@ -86,4 +93,30 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
 
   if (!res.ok) return null
   return res.json().catch(() => null)
+}
+
+export async function forgotPassword(email: string) {
+  const headers = await getCsrfHeaders()
+  const res = await fetch(`${API_URL}/forgot-password`, {
+    method: 'POST',
+    credentials: 'include',
+    headers,
+    body: JSON.stringify({ email }),
+  })
+
+  const data = await res.json().catch(() => null)
+  return { ok: res.ok, status: res.status, data }
+}
+
+export async function resetPassword(payload: ResetPasswordData) {
+  const headers = await getCsrfHeaders()
+  const res = await fetch(`${API_URL}/reset-password`, {
+    method: 'POST',
+    credentials: 'include',
+    headers,
+    body: JSON.stringify(payload),
+  })
+
+  const data = await res.json().catch(() => null)
+  return { ok: res.ok, status: res.status, data }
 }
