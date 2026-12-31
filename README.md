@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-The app starts at `http://localhost:5173` and currently renders the component library showcase with light and dark mode toggle.
+The app starts at `http://localhost:5173` and connects to the Laravel API (configured via `VITE_API_URL` in `.env`, defaulting to `http://localhost:8000/api`). The component library showcase is available at `/components`.
 
 ### Scripts
 
