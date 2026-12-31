@@ -9,6 +9,7 @@ import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
+import { VerifyEmailPage } from './pages/VerifyEmailPage'
 
 function LoadingScreen() {
   return (
@@ -28,6 +29,10 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
 
   if (!user) {
     return <Navigate to={{ pathname: '/login', search: location.search }} replace />
+  }
+
+  if (!user.email_verified_at) {
+    return <Navigate to="/verify-email" replace />
   }
 
   return children
@@ -92,6 +97,7 @@ export default function App() {
               </GuestRoute>
             }
           />
+          <Route path="/verify-email" element={<VerifyEmailPage />} />
           <Route path="/components" element={<ComponentsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

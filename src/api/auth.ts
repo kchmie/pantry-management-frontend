@@ -7,6 +7,7 @@ export type AuthUser = {
   id: number
   name: string
   email: string
+  email_verified_at: string | null
 }
 
 export type RegisterData = {
@@ -115,6 +116,40 @@ export async function resetPassword(payload: ResetPasswordData) {
     credentials: 'include',
     headers,
     body: JSON.stringify(payload),
+  })
+
+  const data = await res.json().catch(() => null)
+  return { ok: res.ok, status: res.status, data }
+}
+
+export function isValidVerificationUrl(url: string) {
+  try {
+    const parsed = new URL(url)
+    const api = new URL(API_URL)
+    return parsed.origin === api.origin && parsed.pathname.startsWith(`${api.pathname}/email/verify/`)
+  } catch {
+    return false
+  }
+}
+
+export async function verifyEmail(verificationUrl: string) {
+  const headers = await getCsrfHeaders(false)
+  const res = await fetch(verificationUrl, {
+    method: 'POST',
+    credentials: 'include',
+    headers,
+  })
+
+  const data = await res.json().catch(() => null)
+  return { ok: res.ok, status: res.status, data }
+}
+
+export async function resendVerificationEmail() {
+  const headers = await getCsrfHeaders(false)
+  const res = await fetch(`${API_URL}/email/verification-notification`, {
+    method: 'POST',
+    credentials: 'include',
+    headers,
   })
 
   const data = await res.json().catch(() => null)
